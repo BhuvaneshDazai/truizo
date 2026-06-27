@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 38 50% 50%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 8%;
+    --radius: 0.25rem;
+  }
+
+  * { @apply border-border; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    cursor: none;
+  }
+
+  @media (max-width: 1023px) {
+    body { cursor: auto; }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+}
+
+@layer components {
+  .luxury-text { @apply font-display tracking-tight leading-[1.05]; }
+  .container-padding { @apply px-4 md:px-8 lg:px-16; }
+  .gold-text { @apply text-gold-600; }
+  .gold-border { @apply border-gold-500; }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 px-6 py-3 text-sm uppercase tracking-widest;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 px-6 py-3 text-sm uppercase tracking-widest;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center hover:bg-secondary transition-all duration-300 px-4 py-2;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center bg-gold-500 text-white hover:bg-gold-600 transition-all duration-300 px-6 py-3 text-sm uppercase tracking-widest;
+  }
+
+  .input-luxury {
+    @apply w-full bg-transparent border-0 border-b border-border py-3 px-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors;
+  }
+  .input-boxed {
+    @apply w-full bg-white border border-border px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary;
+  }
+
+  .card-product {
+    @apply group relative overflow-hidden bg-card transition-all duration-500;
+  }
+
+  .nav-link {
+    @apply text-sm tracking-wider uppercase text-foreground/80 hover:text-foreground transition-colors duration-300 relative;
+  }
+
+  .marquee-track {
+    @apply flex gap-12 whitespace-nowrap;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Custom cursor */
+  .cursor-dot,
+  .cursor-ring {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    will-change: transform;
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    transition: width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid white;
+    border-radius: 50%;
+    transition: width 0.3s ease, height 0.3s ease, border-width 0.3s ease;
+  }
+  .cursor-ring.hover {
+    width: 60px;
+    height: 60px;
+    border-width: 1px;
+  }
+  .cursor-dot.hover {
+    width: 4px;
+    height: 4px;
+  }
+
+  @media (max-width: 1023px) {
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+
+  /* Image hover */
+  .img-hover-zoom {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group:hover .img-hover-zoom { transform: scale(1.08); }
+
+  /* Magnetic hover */
+  .magnetic { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+/* Loading bar */
+.page-loader-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: hsl(var(--accent));
+  z-index: 9999;
+  transition: width 0.3s ease;
+}
+
+/* Reveal on scroll base */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
