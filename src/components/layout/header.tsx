@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { Search, User, Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { useCartStore } from '@/store/cart';
 import { SearchBar } from '@/components/search/search-bar';
-import { MobileMenu } from './mobile-menu';
+import { MobileMenu} from './mobile-menu';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { WebsiteSettings } from '@/lib/database.types';
 import type { BrandingValues } from '@/lib/branding';

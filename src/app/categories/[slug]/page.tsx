@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
-import { getCategoryBySlug, getCategories, getProducts } from '@/lib/actions-server';
+import { getProducts } from '@/lib/actions';
 import { ProductCard } from '@/components/product/product-card';
 import { ProductFilters } from '@/components/product/product-filters';
 import { SortSelect } from '@/components/product/sort-select';
@@ -27,9 +27,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const sizes = searchParams.sizes ? (Array.isArray(searchParams.sizes) ? searchParams.sizes : searchParams.sizes.split(',')) : [];
   const colors = searchParams.colors ? (Array.isArray(searchParams.colors) ? searchParams.colors : searchParams.colors.split(',')) : [];
 
-  const products = await getProducts({
+  const products: any[] = await getProducts({
     categoryId: category.id,
-    sortBy: sortBy as any,
+    sortBy,
     minPrice, maxPrice,
     sizes, colors,
   });
@@ -64,7 +64,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <div className="flex flex-col lg:flex-row gap-12">
           {/* Filters - sidebar */}
           <aside className="lg:w-64 flex-shrink-0">
-            <ProductFilters categories={[category]} sizes={[...new Set(products.flatMap(p => p.sizes || []))].filter(Boolean)} colors={[...new Set(products.flatMap(p => (p.colors as any[])?.map(c => c.name) || []))].filter(Boolean)} />
+            <ProductFilters categories={[category]} sizes={[...new Set(products.flatMap((p: any) => p.sizes || []))].filter(Boolean) as string[]} colors={[...new Set(products.flatMap((p: any) => ((p.colors as any[]) || []).map((c: any) => c.name)))].filter(Boolean) as string[]} />
           </aside>
 
           {/* Products */}
@@ -80,7 +80,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </div>
             ) : (
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                {products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+                {products.map((p: any, i: number) => <ProductCard key={p.id} product={p} index={i} />)}
               </div>
             )}
           </div>

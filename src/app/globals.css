@@ -75,7 +75,7 @@
   }
 
   .card-product {
-    @apply group relative overflow-hidden bg-card transition-all duration-500;
+    @apply relative overflow-hidden bg-card transition-all duration-500;
   }
 
   .nav-link {

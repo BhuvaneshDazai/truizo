@@ -10,7 +10,8 @@ export async function POST(req: NextRequest) {
 
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    const { data: settings } = await supabase.from('website_settings').select('brand_name, ai_enabled, free_shipping_threshold, default_shipping_amount, cod_enabled').eq('id', 1).single();
+    const { data: settingsRow } = await supabase.from('website_settings').select('brand_name, ai_enabled, free_shipping_threshold, default_shipping_amount, cod_enabled').eq('id', 1).single();
+    const settings = settingsRow as any;
 
     if (settings && settings.ai_enabled === false) {
       return NextResponse.json({ response: 'AI assistant is currently disabled. Please contact our support team.' });
@@ -29,9 +30,9 @@ export async function POST(req: NextRequest) {
     // 1. Try KB match (keyword-based scoring)
     let bestMatch: any = null;
     let bestScore = 0;
-    for (const entry of kb || []) {
+    for (const entry of (kb as any[]) || []) {
       let score = 0;
-      const keywords = entry.keywords || [];
+      const keywords: string[] = entry.keywords || [];
       for (const k of keywords) if (queryLower.includes(k.toLowerCase())) score += 2;
       if (entry.intent && queryLower.includes(entry.intent)) score += 3;
       if (entry.question && queryLower.includes(entry.question.toLowerCase().slice(0, 20))) score += 5;
@@ -48,7 +49,7 @@ export async function POST(req: NextRequest) {
       if (user) {
         const { data: orders } = await supabase.from('orders').select('order_number, status, total, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(3);
         if (orders && orders.length > 0) {
-          response = `Here are your recent orders:\n${orders.map(o => `• ${o.order_number} — ${o.status} — ₹${o.total}`).join('\n')}\n\nClick on any order from your account dashboard for full tracking details.`;
+          response = `Here are your recent orders:\n${orders.map((o: any) => `• ${o.order_number} — ${o.status} — ₹${o.total}`).join('\n')}\n\nClick on any order from your account dashboard for full tracking details.`;
         } else {
           response = `You don't have any orders yet. Visit our shop to find something you love.`;
         }
@@ -69,7 +70,7 @@ export async function POST(req: NextRequest) {
 
     // 4. Product search
     if (!response && (queryLower.includes('find') || queryLower.includes('looking for') || queryLower.includes('search') || queryLower.includes('show me'))) {
-      const keywords = queryLower.split(/\s+/).filter(w => w.length > 3);
+      const keywords = queryLower.split(/\s+/).filter((w: string) => w.length > 3);
       const matched = (products || []).filter((p: any) => keywords.some((k: string) => p.name.toLowerCase().includes(k)));
       if (matched.length > 0) {
         response = `I found these for you:\n${matched.slice(0, 5).map((p: any) => `• ${p.name} — ₹${p.price}`).join('\n')}\n\nUse our search bar at the top for more options.`;

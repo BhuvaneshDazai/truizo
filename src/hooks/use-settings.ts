@@ -31,18 +31,23 @@ export function useSettings() {
   useEffect(() => {
     let mounted = true;
     const supabase = createClient();
-    supabase
-      .from('website_settings')
-      .select('*')
-      .eq('id', 1)
-      .single()
-      .then(({ data }) => {
+    const run = async () => {
+      try {
+        const { data } = await supabase
+          .from('website_settings')
+          .select('*')
+          .eq('id', 1)
+          .single();
         if (mounted) {
-          setSettings(data as WebsiteSettings | null);
-          setLoading(false);
+          setSettings((data as WebsiteSettings | null) ?? null);
         }
-      })
-      .catch(() => mounted && setLoading(false));
+      } catch {
+        // Ignore — settings remain null and we fall back to BRAND_FALLBACK.
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    };
+    void run();
     return () => {
       mounted = false;
     };

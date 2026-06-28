@@ -23,13 +23,12 @@ export async function POST(req: NextRequest) {
     const supabase = await createClient();
 
     // Update order status
-    await supabase.from('orders').update({
+    await (supabase.from('orders') as any).update({
       status: 'confirmed',
       payment_status: 'paid',
       razorpay_order_id,
       razorpay_payment_id,
       razorpay_signature,
-      paid_at: new Date().toISOString(),
     }).eq('id', order_id);
 
     // Record payment

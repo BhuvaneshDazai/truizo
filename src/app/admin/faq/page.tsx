@@ -43,7 +43,7 @@ function FAQCategoryAdmin() {
           <DialogTrigger asChild><Button size="sm" onClick={() => setEditing(null)}><Plus className="w-4 h-4" /> Add</Button></DialogTrigger>
           <DialogContent>
             <DialogHeader><DialogTitle>{editing?.id ? 'Edit' : 'New'} Category</DialogTitle></DialogHeader>
-            <form onSubmit={(e) => { e.preventDefault(); save(new FormData(e.currentTarget).entries ? Object.fromEntries(new FormData(e.currentTarget)) : {}); }} className="space-y-4">
+            <form onSubmit={(e) => { e.preventDefault(); save(Object.fromEntries(new FormData(e.currentTarget))); }} className="space-y-4">
               <Input name="name" placeholder="Category name" required defaultValue={editing?.name} />
               <Input name="display_order" type="number" placeholder="Order" defaultValue={editing?.display_order || 0} />
               <Button type="submit">Save</Button>

@@ -41,14 +41,14 @@ export default function AdminProducts() {
       price: parseFloat(form.price) || 0,
       compare_at_price: form.compare_at_price ? parseFloat(form.compare_at_price) : null,
       tax_rate: parseFloat(form.tax_rate) || 0,
-      images: typeof form.images === 'string' ? form.images.split('\n').map(s => s.trim()).filter(Boolean) : form.images,
-      videos: typeof form.videos === 'string' ? form.videos.split('\n').map(s => s.trim()).filter(Boolean) : form.videos,
-      sizes: typeof form.sizes === 'string' ? form.sizes.split(',').map(s => s.trim()).filter(Boolean) : form.sizes,
-      colors: typeof form.colors === 'string' ? form.colors.split('\n').filter(Boolean).map(c => {
+      images: typeof form.images === 'string' ? form.images.split('\n').map((s: string) => s.trim()).filter(Boolean) : form.images,
+      videos: typeof form.videos === 'string' ? form.videos.split('\n').map((s: string) => s.trim()).filter(Boolean) : form.videos,
+      sizes: typeof form.sizes === 'string' ? form.sizes.split(',').map((s: string) => s.trim()).filter(Boolean) : form.sizes,
+      colors: typeof form.colors === 'string' ? form.colors.split('\n').filter(Boolean).map((c: string) => {
         const [name, hex] = c.split(':');
         return { name: name.trim(), hex: hex?.trim() || '#000000' };
       }) : form.colors,
-      tags: typeof form.tags === 'string' ? form.tags.split(',').map(s => s.trim()).filter(Boolean) : form.tags,
+      tags: typeof form.tags === 'string' ? form.tags.split(',').map((s: string) => s.trim()).filter(Boolean) : form.tags,
     };
 
     let error;
@@ -153,18 +153,26 @@ export default function AdminProducts() {
 }
 
 function ProductForm({ product, categories, onSave, onCancel }: any) {
-  const [form, setForm] = useState<any>({
+  // Build a starting form, then merge any incoming product data on top so we
+  // can later coerce list-shaped fields into their editable string form.
+  const base: Record<string, unknown> = {
     name: '', slug: '', short_description: '', description: '', price: '', compare_at_price: '',
     category_id: '', sku: '', images: '', videos: '', sizes: '', colors: '', tags: '',
     material: '', care_instructions: '', brand: '',
     is_active: true, is_featured: false, is_new_arrival: false, is_best_seller: false, is_trending: false,
-    tax_rate: 0, total_stock: 0, low_stock_threshold: 5, ...product,
-    images: product?.images?.join('\n') || '',
-    videos: product?.videos?.join('\n') || '',
-    sizes: product?.sizes?.join(', ') || '',
-    colors: Array.isArray(product?.colors) ? product.colors.map((c: any) => `${c.name}:${c.hex}`).join('\n') : '',
-    tags: product?.tags?.join(', ') || '',
-  });
+    tax_rate: 0, total_stock: 0, low_stock_threshold: 5,
+  };
+  const merged: Record<string, unknown> = { ...base, ...(product || {}) };
+  // Coerce list-shaped fields into editable strings.
+  merged.images = product?.images?.join('\n') || '';
+  merged.videos = product?.videos?.join('\n') || '';
+  merged.sizes = product?.sizes?.join(', ') || '';
+  merged.colors = Array.isArray(product?.colors)
+    ? product.colors.map((c: any) => `${c.name}:${c.hex}`).join('\n')
+    : '';
+  merged.tags = product?.tags?.join(', ') || '';
+
+  const [form, setForm] = useState<any>(merged);
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSave(form); }} className="space-y-4">

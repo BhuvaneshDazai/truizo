@@ -1,11 +1,12 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import type { Database } from '../database.types';
+
+type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: request.headers } });
 
-  const supabase = createServerClient<Database>(
+  const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
@@ -13,10 +14,10 @@ export async function updateSession(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        setAll(cookiesToSet: CookieToSet[]) {
+          cookiesToSet.forEach(({ name, value }: CookieToSet) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
+          cookiesToSet.forEach(({ name, value, options }: CookieToSet) =>
             response.cookies.set(name, value, options)
           );
         },
@@ -56,7 +57,7 @@ export async function updateSession(request: NextRequest) {
 
   // User-protected routes
   const userProtectedPaths = ['/account', '/checkout', '/wishlist'];
-  const isUserProtected = userProtectedPaths.some(p => request.nextUrl.pathname.startsWith(p));
+  const isUserProtected = userProtectedPaths.some((p: string) => request.nextUrl.pathname.startsWith(p));
   if (isUserProtected && !session) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
