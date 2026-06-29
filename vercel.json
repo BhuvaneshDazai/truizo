@@ -6,9 +6,9 @@
   "devCommand": "next dev",
   "installCommand": "npm install",
   "env": {
-    "NEXT_PUBLIC_SUPABASE_URL": "@supabase-url",
-    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "@supabase-anon-key",
-    "SUPABASE_SERVICE_ROLE_KEY": "@supabase-service-role-key",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://mufmoerifdjjtwiardxo.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11Zm1vZXJpZmRqanR3aWFyZHhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1Njg1NjYsImV4cCI6MjA5ODE0NDU2Nn0.NIphQKEY_0GQ5Mk-go0unQmYP09Sa4uyFT96EJnHt-0",
+    "SUPABASE_SERVICE_ROLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11Zm1vZXJpZmRqanR3aWFyZHhvIiwicm9zZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2ODU2NiwiZXhwIjoyMDk4MTQ0NTY2fQ.6ib_cqqAexT7IpVYGniTcmf7LGygOzOyX0-dEAcHS9E",
     "NEXT_PUBLIC_RAZORPAY_KEY_ID": "@razorpay-key-id",
     "RAZORPAY_KEY_SECRET": "@razorpay-secret",
     "RAZORPAY_WEBHOOK_SECRET": "@razorpay-webhook-secret"
